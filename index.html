@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unlock AI Power - Do Tasks to Use AI</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      padding: 25px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #1f1f1f;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #000;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .downloads a {
+      display: block;
+      margin: 12px 0;
+      background: #333;
+      color: #00f2ff;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .downloads a:hover {
+      background: #444;
+    }
+
+    button, select, input {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background: #2575fc;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #1a5ed9;
+    }
+
+    .chat-box {
+      margin-top: 20px;
+      background: #222;
+      padding: 15px;
+      border-radius: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .unlocked {
+      border: 2px solid #00f2ff;
+    }
+
+    .locked-msg {
+      color: #ff4444;
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔓 Unlock Premium AI Tools for Free</h1>
+  </header>
+  <main>
+    <div class="section">
+      <h2>🔥 What’s Inside?</h2>
+      <ul>
+        <li>🍎 <strong>Calories AI</strong>: Know exactly how many calories are in anything you eat</li>
+        <li>💻 <strong>Website Builder AI</strong>: Instantly create full websites with one command</li>
+        <li>🎨 <strong>Lensa AI Clone</strong>: Enhance photos, clean selfies, and more using smart AI</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>✅ How to Access the AI?</h2>
+      <p>To unlock the AI, complete <strong>all 5 simple tasks</strong> below 👇 (click each one and follow the steps).</p>
+      <div class="downloads" id="taskLinks">
+        <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=68831" target="_blank" onclick="markTask(1)">Task 1</a>
+        <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=68653" target="_blank" onclick="markTask(2)">Task 2</a>
+        <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=67666" target="_blank" onclick="markTask(3)">Task 3</a>
+        <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=68653" target="_blank" onclick="markTask(4)">Task 4</a>
+        <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=68831" target="_blank" onclick="markTask(5)">Task 5</a>
+      </div>
+      <div class="locked-msg" id="lockedMsg">⚠️ Complete all 5 tasks to unlock the AI!</div>
+    </div>
+
+    <div class="section hidden" id="aiSection">
+      <h2>🤖 AI Chat</h2>
+      <label>Select AI Tool:</label>
+      <select id="aiSelect">
+        <option value="calories">Calories AI</option>
+        <option value="website">Website Builder AI</option>
+        <option value="lensa">Lensa AI</option>
+      </select>
+
+      <input id="userInput" type="text" placeholder="Ask something..." />
+      <button onclick="sendToAI()">Ask AI</button>
+
+      <div class="chat-box" id="chatBox">
+        <p><strong>AI:</strong> Hello 👋 Ask me anything!</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const apiKey = "AIzaSyBtwn-xonf0MdG5xXXTgeGbCd32sxejCXM";
+    const model = "gemini-pro";
+    let tasksCompleted = {};
+
+    function markTask(taskId) {
+      tasksCompleted[taskId] = true;
+      checkUnlock();
+    }
+
+    function checkUnlock() {
+      if (Object.keys(tasksCompleted).length >= 5) {
+        document.getElementById("aiSection").classList.remove("hidden");
+        document.getElementById("lockedMsg").classList.add("hidden");
+      }
+    }
+
+    async function sendToAI() {
+      const aiType = document.getElementById("aiSelect").value;
+      const input = document.getElementById("userInput").value;
+      const chatBox = document.getElementById("chatBox");
+
+      if (!input) {
+        alert("Please type a question.");
+        return;
+      }
+
+      const prefix = {
+        calories: "You are a smart calories AI. Answer with nutrition and calorie facts.",
+        website: "You are a powerful website builder AI. Help build websites with HTML, CSS, JS.",
+        lensa: "You are an image enhancement AI like Lensa. Describe how you'd improve user photos using AI."
+      };
+
+      const finalPrompt = `${prefix[aiType]}\n\nUser: ${input}\nAI:`;
+
+      chatBox.innerHTML += `<p><strong>You:</strong> ${input}</p>`;
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: finalPrompt }] }]
+        }),
+      });
+
+      const data = await res.json();
+
+      const aiReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "❌ Gemini didn’t reply. Try again.";
+      chatBox.innerHTML += `<p><strong>AI:</strong> ${aiReply}</p>`;
+      document.getElementById("userInput").value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
